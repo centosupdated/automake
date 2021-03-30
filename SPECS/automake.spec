@@ -11,7 +11,7 @@
 Summary:    A GNU tool for automatically creating Makefiles
 Name:       automake
 Version:    %{api_version}.1
-Release:    6%{?dist}
+Release:    7%{?dist}
 
 # docs ~> GFDL, sources ~> GPLv2+, mkinstalldirs ~> PD and install-sh ~> MIT
 License:    GPLv2+ and GFDL and Public Domain and MIT
@@ -26,6 +26,12 @@ Source3:    http://git.savannah.gnu.org/cgit/config.git/plain/config.guess
 %if %{with check} && !%{without automake_enables_optional_test}
 Patch0:     automake-1.15-disable-vala-tests.patch
 %endif
+
+# BZ#1759942
+# automake bug#31222 - Don't use '\n' in sed substitution
+# http://git.savannah.gnu.org/cgit/automake.git/commit/?id=a348d830659fffd2cfc42994524783b07e69b4b5
+Patch1:     automake-1.16-pep3147-tweak-fix.patch
+
 
 URL:        http://www.gnu.org/software/automake/
 Requires:   autoconf >= 2.65
@@ -122,6 +128,9 @@ make -k %{?_smp_mflags} check %{?TESTS_FLAGS: TESTS="%{TESTS_FLAGS}"} \
 
 
 %changelog
+* Tue May 05 2020 Patrik Novotný <panovotn@redhat.com> - 1.16.1-7
+- Upstream patch fixing automake bug#31222
+
 * Wed Aug 15 2018 Pavel Raiskup <praiskup@redhat.com> - 1.16.1-6
 - BR imake for tests only on Fedora
 
